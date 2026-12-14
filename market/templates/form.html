@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block main %}<section class="wrap slim"><h1>{{ title|default:'Вход' }}</h1>
+<form class="panel stack" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}
+<button>{% if title %}{% if title == 'Регистрация' %}Зарегистрироваться{% else %}Сохранить{% endif %}{% else %}Войти{% endif %}</button></form>
+{% if not title %}<p><a href="/signup/">Создать аккаунт →</a></p>{% endif %}</section>{% endblock %}

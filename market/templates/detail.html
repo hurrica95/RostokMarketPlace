@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block main %}<section class="wrap"><p><a href="/#list">← Каталог</a> / {{ p.species.category }}</p>
+<div class="columns"><div>{% include 'art.html' %}<h2>{{ p.species }}</h2><p>{{ p.species.get_light_display }} · Полив — {{ p.species.get_water_display }} · {{ p.species.get_level_display }}</p>
+<div class="panel"><h2>Сравнение цен</h2>{% if p.analysis %}
+<p>Аналогов по России — {{ p.analysis.count }}. Сравниваем тот же сорт и форму продажи без текущего объявления. В выборку могут входить учебные цены.</p>
+{% for label,value,width in p.analysis.bars %}<div class="line"><span>{{ label }}</span><b>{{ value }} ₽</b></div><meter min="0" max="100" value="{{ width }}">{{ width }}%</meter>{% endfor %}
+<strong>{% if p.analysis.discount > 0 %}Ниже медианы на {{ p.analysis.delta }}%{% elif p.analysis.discount < 0 %}Выше медианы на {{ p.analysis.delta }}%{% else %}На уровне медианы{% endif %}</strong>
+{% else %}Для расчёта нужны ещё объявления того же сорта и формы. Минимум — три аналога.{% endif %}</div></div>
+<div><h1>{{ p.title }}</h1><h2>{{ p.price }} ₽</h2><p>{{ p.city }} · {{ p.stage }} · {{ p.get_delivery_display }}</p>{{ p.description|linebreaks }}
+<p>Продавец · <a href="/?q={{ p.seller.username|urlencode }}#list">{{ p.seller }}</a></p>
+{% if user.is_authenticated %}<div class="line"><form method="post" action="{% url 'toggle' p.pk 'fav' %}">{% csrf_token %}<button>{% if 'fav' in saved %}Убрать из избранного{% else %}♡ В избранное{% endif %}</button></form>
+<form method="post" action="{% url 'toggle' p.pk 'cart' %}">{% csrf_token %}<button>{% if 'cart' in saved %}Убрать из корзины{% else %}В корзину{% endif %}</button></form></div>
+{% if user == p.seller %}<p><a href="{% url 'edit' p.pk %}">Редактировать</a></p>
+{% elif not p.seller.is_active %}<p>Учебная карточка. Продавец не принимает заявки.</p>
+{% elif asked %}<a href="/account/">Ваша заявка в кабинете →</a>
+{% else %}<form class="panel stack" method="post">{% csrf_token %}{{ form.as_div }}<button>Отправить заявку</button></form>{% endif %}
+{% else %}<a class="action" href="/login/?next={{ request.path }}">Войти для сохранения и связи</a>{% endif %}</div></div></section>{% endblock %}

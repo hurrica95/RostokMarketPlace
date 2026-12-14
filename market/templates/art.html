@@ -1,0 +1,2 @@
+<div class="card-art">{% if p.photo %}<img src="{{ p.photo.url }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="drawing" data-plant="{{ p.species.category.code }}"></div>{% endif %}
+{% if p.source %}<span class="tag-pill">Демо</span>{% endif %}</div>

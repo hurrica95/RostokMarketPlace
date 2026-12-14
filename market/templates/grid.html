@@ -1,0 +1,7 @@
+<div class="grid">{% for p in items %}<a href="{% url 'detail' p.pk %}" class="card">
+{% include 'art.html' %}<div class="card-body">
+{% if p.reason %}<strong>Совпадение {{ p.score }}%</strong><small>{{ p.reason }}</small>{% endif %}
+<div class="card-title">{{ p.title }}</div>
+<div class="line"><div class="card-price">{{ p.price }} ₽</div>{% if p.analysis.discount > 0 %}<strong>−{{ p.analysis.discount }}% к медиане</strong>{% endif %}</div>
+<div class="card-meta">{{ p.stage }} · {{ p.city }}</div><div class="seller-row">{{ p.seller }} · {{ p.get_delivery_display }}</div></div></a>
+{% empty %}<p>Ничего не найдено. Попробуйте изменить условия.</p>{% endfor %}</div>

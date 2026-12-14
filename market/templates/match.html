@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block main %}<section class="wrap">
+<h1>Что будет расти у вас дома?</h1>
+<p>Свет и полив дают до 40 баллов каждый, опыт — до 20. Бюджет ограничивает выбор. В кабинете сохраняются параметры последнего подбора.</p>
+<form class="panel filter" method="post" action="#matches">{% csrf_token %}{{ form.as_div }}<button>Подобрать</button></form>
+<p>Параметры ухода учебные. Отметка для питомцев — фильтр справочника, она не подтверждает безопасность растения.</p>
+<div id="matches">{% if items != None %}<h2>Результаты · {{ items|length }}</h2>{% include 'grid.html' %}{% endif %}</div></section>{% endblock %}

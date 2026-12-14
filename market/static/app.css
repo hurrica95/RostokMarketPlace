@@ -1,0 +1,26 @@
+:root{--text-faint:#a1b3a5;--font-display:Georgia,serif}
+body{font-family:"Segoe UI",Arial,sans-serif;line-height:1.55;overflow-wrap:anywhere}
+.top,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.top{min-height:76px;font-weight:600;padding-block:12px}
+.brand{font:700 25px Georgia;color:var(--accent);margin-right:auto;letter-spacing:1px}
+button,.action{display:inline-block;background:var(--accent);color:var(--bg);border:none;border-radius:26px;padding:12px 21px;font-weight:700;font-size:15px}
+button:hover,.action:hover{background:#c9ffa8}.plain{background:none;color:var(--text);padding:0}.plain:hover{color:var(--accent);background:none}
+a:hover:not(.action,.card),p a,.line a,strong,.notice{color:var(--accent)}
+.hero-stats{margin-top:24px}.hero h1,h1{font-family:Georgia,serif;font-size:clamp(32px,4vw,56px);line-height:1.08;letter-spacing:-.03em}
+h2{font:normal 30px Georgia;margin:30px 0 16px}
+small,p,label,footer,.helptext{color:var(--text-dim)}small{font-size:14px;display:block}
+.panel{padding:22px;border:1px solid var(--border);background:var(--surface);border-radius:20px;margin:18px 0}
+.filter,.columns,.stack{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end}
+.columns{grid-template-columns:1fr 1fr;gap:5%;align-items:start}
+.stack{grid-template-columns:100%}.slim{max-width:680px}
+input,select,textarea{box-sizing:border-box;max-width:100%;width:100%;background:var(--bg-elev);color:var(--text);border:1px solid #405645;padding:11px;border-radius:12px;margin:6px 0 0;font-size:16px}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{height:110px}
+.errorlist{color:#ffb5a2}.helptext,label{font-size:14px}
+.card-art{background:radial-gradient(ellipse at center,#273f2a,#111b13);height:205px}
+.card-art img{width:100%;height:100%;object-fit:cover}
+.drawing{display:grid;place-items:center;height:100%;width:100%}.drawing svg{height:90%}
+.columns .card-art{height:350px;border-radius:20px;overflow:hidden}.columns .card-art img{object-fit:contain}
+.card-title{font-size:17px;margin-top:8px}.card-price{font-size:23px;margin:0}.card-meta{margin-top:10px}.grid{margin-bottom:26px}.card-body{padding:18px}
+meter{width:100%;height:16px;margin:5px 0 14px}meter::-webkit-meter-optimum-value{background:var(--accent)}
+footer.wrap{padding-bottom:32px;font-size:14px}section[id],div[id],h2[id]{scroll-margin-top:110px}
+@media(max-width:780px){.top{gap:12px;font-size:14px}.brand{width:100%;font-size:20px}.columns{grid-template-columns:100%;gap:16px}.top .action{padding:6px 14px}header{position:static}.hero{padding-top:30px}.hero-stats{gap:18px}.panel{padding:16px}.hero-text{min-width:0}.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter>div:first-of-type,.filter button{grid-column:1/-1}.filter{gap:10px}.filter label{font-size:13px}.columns .card-art{height:240px}}
