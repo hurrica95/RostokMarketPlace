@@ -9,10 +9,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
@@ -20,14 +20,16 @@ jobs:
       - run: python manage.py collectstatic --noinput
       - run: python manage.py test
       - run: |
+          mkdir -p docs
           python manage.py migrate --noinput
           python manage.py seed
           python manage.py runserver 127.0.0.1:8140 --noreload &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8140/ >/dev/null
-          google-chrome --headless --window-size=1440,1250 --screenshot=docs/catalog.png http://127.0.0.1:8140/
-          google-chrome --headless --window-size=1280,1200 --screenshot=docs/detail.png http://127.0.0.1:8140/plant/22/
-      - uses: actions/upload-artifact@v4
+          google-chrome --headless --window-size=1440,1250 --screenshot="$PWD/docs/catalog.png" http://127.0.0.1:8140/
+          google-chrome --headless --window-size=1280,1200 --screenshot="$PWD/docs/detail.png" http://127.0.0.1:8140/plant/22/
+      - uses: actions/upload-artifact@v6
         with:
           name: screenshots
           path: docs/*.png
           if-no-files-found: error
+
