@@ -132,8 +132,8 @@ def account(request):
         .select_related("species")
         .order_by("-created")
     )
-    saved = available().filter(saved__user=request.user)
-    cart = saved.filter(saved__kind="cart")
+    saved = available()
+    cart = saved.filter(saved__user=request.user, saved__kind="cart")
     inquiries = (
         Inquiry.objects.filter(Q(buyer=request.user) | Q(listing__seller=request.user))
         .select_related("buyer", "listing__seller")
@@ -146,9 +146,9 @@ def account(request):
             items=items,
             cart=cart,
             total=cart.aggregate(total=Sum("price"))["total"] or 0,
-            favorites=saved.filter(saved__kind="fav"),
+            favorites=saved.filter(saved__user=request.user, saved__kind="fav"),
             inquiries=inquiries,
-            reply=ReplyForm(),
+            
         ),
     )
 
@@ -163,3 +163,4 @@ def reply(request, pk):
     else:
         messages.error(request, "Введите ответ длиной до 800 символов.")
     return redirect("account")
+
