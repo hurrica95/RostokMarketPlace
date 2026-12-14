@@ -1,0 +1,4 @@
+Django==5.2.20
+pandas==3.0.3
+Pillow==13.0.0
+whitenoise==6.12.0
